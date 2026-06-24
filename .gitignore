@@ -53,3 +53,13 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+# Project custom exclusions
+vpn_server/vpn_server
+vpn_client/vpn_client
+*.deb
+build_server/
+build_client/
+.env
+vpn_server/.env
+vpn_client/.env

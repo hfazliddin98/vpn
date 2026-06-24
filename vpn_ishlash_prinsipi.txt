@@ -1,0 +1,65 @@
+============================================================
+VPN (Virtual Private Network) NING ISHLASH PRINSIPI
+============================================================
+
+Virtual Private Network (Virtual Xususiy Tarmoq) — bu sizning qurilmangiz (telefon, kompyuter) va internet o'rtasida xavfsiz, shifrlangan aloqa tunnelini yaratib beruvchi texnologiyadir.
+
+------------------------------------------------------------
+1. VPN-SIZ VA VPN BILAN ULANIShNING FARQI:
+------------------------------------------------------------
+
+A. Oddiy ulanish (VPN-siz):
+   Sizning qurilmangiz -> Internet Provayder (ISP) -> Internet (Saytlar)
+   * Provayderingiz qaysi saytlarga kirayotganingizni ko'ra oladi.
+   * Siz kirgan saytlar sizning haqiqiy IP manzilingiz va joylashuvingizni ko'radi.
+
+B. VPN orqali ulanish:
+   Sizning qurilmangiz -> [Shifrlangan Tunnel] -> VPN Server -> Internet (Saytlar)
+   * Provayderingiz faqat shifrlangan ma'lumotlar oqimini ko'radi (ichini o'qiy olmaydi).
+   * Saytlar sizning emas, balki VPN serverning IP manzilini ko'radi.
+
+------------------------------------------------------------
+2. ISHLASH BOSQICHChALARI (BOSQICHMA-BOSQICH):
+------------------------------------------------------------
+
+1-bosqich: Ulanish o'rnatiladi.
+   Qurilmangizdagi VPN dasturi tanlangan davlatdagi VPN server bilan bog'lanadi.
+
+2-bosqich: Ma'lumotlar shifrlanadi.
+   Qurilmangizdan chiqayotgan har qanday so'rov (masalan: sayt manzili, xabarlar) maxsus AES-256 shifrlash algoritmi yordamida shifrlanadi.
+
+3-bosqich: Tunnel orqali uzatish.
+   Shifrlangan paketlar internet provayderingiz orqali xavfsiz VPN tunnelidan o'tib, VPN serveriga yetib boradi.
+
+4-bosqich: Shifr yechiladi.
+   VPN server kelgan ma'lumotlarning shifrini yechadi va ularni siz so'ragan saytga yo'naltiradi.
+
+5-bosqich: IP manzil yashiriladi.
+   Maqsadli sayt so'rovni qabul qilganda, u so'rov VPN serverdan kelgan deb o'ylaydi (chunki foydalanuvchi IP manzili VPN serverniki bilan almashtirilgan bo'ladi).
+
+6-bosqich: Javob qaytishi.
+   Sayt javobni VPN serverga yuboradi. Server uni yana shifrlab, xavfsiz tunnel orqali sizning qurilmangizga qaytaradi. VPN ilovasi ma'lumotni ochib, sizga ko'rsatadi.
+
+------------------------------------------------------------
+3. VPN PROTOKOLLARI:
+------------------------------------------------------------
+
+VPN ishlashi uchun maxsus qoidalar va shifrlash standartlari (protokollar) ishlatiladi:
+* WireGuard - Eng yangi va eng tezkor protokol.
+* OpenVPN - Eng xavfsiz va eng ishonchli (ochiq kodli) protokol.
+* IKEv2/IPSec - Mobil telefonlar uchun eng qulay (aloqa uzilsa tezda qayta ulanadi).
+* L2TP/IPSec va PPTP - Eskirgan protokollar (PPTP xavfsizligi juda past).
+
+------------------------------------------------------------
+4. VPN NING FOYDASI VA ZARARI:
+------------------------------------------------------------
+
+Afzalliklari:
++ Maxfiylik va Anonimlik: Internetda kimligingiz va qayerdaligingiz yashirinadi.
++ Xavfsizlik: Jamoat joylaridagi ochiq Wi-Fi (kafe, metro) tarmoqlarida ma'lumotlaringizni himoya qiladi.
++ Cheklovlarni chetlab o'tish: Bloklangan yoki geo-cheklangan saytlarga kirish imkonini beradi.
+
+Kamchiliklari:
+- Tezlikning pasayishi: Shifrlash va qo'shimcha server sabab tezlik 10-20% gacha tushishi mumkin.
+- VPN egalariga ishonch: VPN provayder hamma trafigingizni ko'ra oladi. Shuning uchun "No-logs" (tarixni saqlamaydigan) ishonchli xizmatlarni tanlash kerak.
+- Batareya sarfi: Shifrlash jarayoni protsessorni yuklagani uchun telefon batareyasini tezroq tugatadi.
